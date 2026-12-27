@@ -1,4 +1,4 @@
-"""Build the static profile images (hero, link buttons, project cards, recognition, stack).
+"""Build the static profile images (hero, link buttons, project cards, recognition, results, stack).
 
 Edit the copy below, then regenerate and commit assets/:
 
@@ -31,10 +31,10 @@ LINKS = {  # slug: (label, icon); the first one is the primary call to action
 }
 
 PROJECTS = [
-    {"slug": "cortex", "name": "Cortex", "tag": "GraphRAG", "art": "graph",
-     "desc": "Long-term memory for LLMs on a knowledge graph.",
-     "metrics": [("150 ms", "retrieval, down from 1.2 s"), ("−25%", "LLM API spend")],
-     "stack": "Neo4j · Qdrant · Groq · Kubernetes"},
+    {"slug": "driftsense", "name": "DriftSense", "tag": "SEM vision", "art": "wafer",
+     "desc": "Finds one chip pattern in a repeating SEM image.",
+     "metrics": [("85 / 85", "local score, 600 CAD pairs"), ("0.58 s", "median per pair, CPU only")],
+     "stack": "PyTorch · OpenCV · NumPy · GDSII"},
     {"slug": "pacer", "name": "PACER", "tag": "Edge AI", "art": "road",
      "desc": "Real-time traffic-violation detection at the edge.",
      "metrics": [("30+ FPS", "YOLO26n on a Raspberry Pi"), ("−85%", "memory, ONNX to NCNN")],
@@ -48,13 +48,29 @@ PROJECTS = [
      "cta": "Browse all repositories",
      "stack": "Python · TypeScript · Kotlin · Dart"},
 ]
-REPOS = ["DriftSense", "VeriTransit", "GajaAlert", "crop-disease-detection", "locus", "facefinder",
+REPOS = ["cortex", "VeriTransit", "GajaAlert", "crop-disease-detection", "locus", "facefinder",
          "FactChecker", "lifeline-core", "Catalyst", "FireSense", "MultiVision", "rabbitmq-gitops",
          "interviewer", "shoproute", "ClimateAct", "TrainRDR", "SmartServe", "Routy",
          "Shoty", "WFLOW", "Heart-Disease-Prediction", "ERP", "MoE", "AutoNotify"]
 
-STATS = [("6", "First-place wins"), ("9", "Podium finishes"), ("3", "Finalist spots"),
+STATS = [("6", "First-place wins"), ("9", "Podium finishes"), ("4", "Finalist spots"),
          ("1", "Published patent"), ("200+", "LeetCode solved")]
+
+RESULTS = [  # place, event, organizer, date
+    ("Finalist", "Atomic Hacks", "IIT Bombay × Rosatom", "2026"),
+    ("1st", "The Great Agent Hackathon", "Freshworks, Bengaluru", "Sep 2026"),
+    ("2nd", "SEMICON India Hackathon 2026", "SEMI and Applied Materials, Delhi", "Sep 2026"),
+    ("2nd", "AVANZARE V19.0 Hackathon", "Kongu Engineering College", "Jul 2026"),
+    ("Finalist", "Snapdragon Multiverse Hackathon", "Qualcomm", "Jul 2026"),
+    ("Finalist", "Caterpillar Tech Challenge 2026", "Caterpillar", "Jun 2026"),
+    ("Finalist", "Odoo × KAHE Coimbatore Hackathon '26", "KAHE", "Jun 2026"),
+    ("1st", "Innovsense Hackathon", "KPR IET", "Apr 2026"),
+    ("1st", "Quantum Shield Hackathon", "Sri Shakthi Institute (SIET)", "Mar 2026"),
+    ("1st", "Paper Presentation", "KPR IET", "Mar 2026"),
+    ("1st", "HACK2TECHSUSTAIN 2.0", "MIT, Anna University", "Dec 2025"),
+    ("1st", "GCCXSHIFT Hackathon", "6S Consulting", "Dec 2025"),
+    ("3rd", "Code Redemption Hackathon", "Jai Shriram Engineering College", "Aug 2025"),
+]
 
 STACK = [
     ("Languages", ["Python", "TypeScript", "Java", "C", "R", "MATLAB"]),
@@ -234,42 +250,64 @@ def button(theme: str, slug: str) -> Doc:
 
 # ---------------------------------------------------------------- project cards
 
-def art_graph(d: Doc, t: dict) -> str:
-    """Cortex: a query walks the knowledge graph and comes back as a cache hit."""
-    T = 6.0
-    pos = {"q": (46, 80), "a": (128, 38), "b": (118, 118), "h": (196, 130), "c": (214, 70), "i": (262, 22),
-           "d": (300, 108), "e": (348, 42), "f": (386, 94), "j": (444, 134), "g": (462, 62)}
-    edges = ["qb", "ab", "ai", "bh", "bc", "hd", "ci", "ie", "de", "ef", "fj", "jg", "eg"]
-    route = "qacdfg"
-    out = []
-    for u, v in edges:
-        out.append(f'<path d="M{f(pos[u][0])} {f(pos[u][1])}L{f(pos[v][0])} {f(pos[v][1])}" stroke="{t["border"]}"/>')
-    pts = [pos[k] for k in route]
-    seg = [math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1)]
-    total_len, start, end = sum(seg), .6, 2.3
-    poly = "M" + "L".join(f"{f(x)} {f(y)}" for x, y in pts)
-    for u, v in zip(route, route[1:]):
-        out.append(f'<path d="M{f(pos[u][0])} {f(pos[u][1])}L{f(pos[v][0])} {f(pos[v][1])}" stroke="{t["border"]}"/>')
-    d.css.append(f".route{{stroke-dasharray:100;animation:route {T:g}s linear infinite}}"
-                 f"@keyframes route{{0%,{pct(start, T)}{{stroke-dashoffset:100;opacity:1}}{pct(end, T)}{{stroke-dashoffset:0}}"
-                 f"{pct(4.7, T)}{{opacity:1}}{pct(5.2, T)},100%{{stroke-dashoffset:0;opacity:0}}}}")
-    out.append(f'<path d="{poly}" pathLength="100" stroke="{t["accent"]}" stroke-width="2" stroke-linejoin="round" '
-               f'stroke-linecap="round" fill="none" class="route"/>')
-    acc = 0.0
-    size = {"q": 7, "g": 7, "h": 4, "i": 4, "j": 4}
-    for key, (x, y) in pos.items():
-        out.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{size.get(key, 5.5)}" fill="{t["subtle"]}" '
-                   f'stroke="{t["muted"] if key in "qg" else t["faint"]}" stroke-width="1.5"/>')
-    for i, key in enumerate(route):
-        if i:
-            acc += seg[i - 1]
-        on = start + (end - start) * acc / total_len
-        x, y = pos[key]
-        d.css.append(onoff(f"n{i}", T, on - .05, 4.7, .25) + f".n{i}{{animation:n{i} {T:g}s infinite both}}")
-        out.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{size.get(key, 5.5)}" fill="{t["accent"]}" class="n{i}"/>')
-    out.append(d.text("query", pos["q"][0], pos["q"][1] + 26, 11, 500, "mono", anchor="middle", fill=t["faint"]))
-    d.css.append(onoff("hit", T, end + .05, 4.7, .3) + f".hit{{animation:hit {T:g}s infinite both}}")
-    out.append(f'<g class="hit">{chip(d, "cache hit · 150 ms", pos["g"][0] + 26, pos["g"][1] - 34, fg=t["accent"], bg=t["canvas"], line=t["border"], anchor="end")}</g>')
+def art_wafer(d: Doc, t: dict) -> str:
+    """DriftSense: a reference pattern is tried on look-alike repeats until the true one locks."""
+    T, cell, tilt = 6.5, 40, -4
+    fx, fy, fw, fh = 164, 12, 318, 128  # search frame
+    ox, oy = fx + fw / 2, fy + fh / 2
+    true = (2, 0)
+    tries = [(-3, -1), (-1, 1), (0, -1), (3, 1), true]
+
+    def motif(marked: bool) -> str:
+        """One layout cell, 40 units square, centred on the origin."""
+        bars = "".join(rrect(x, y, w, h, 1.5) for x, y, w, h in
+                       ((-15, -14, 5, 28), (-5, -14, 5, 17), (-5, 9, 20, 5), (6, -14, 9, 5)))
+        return (f'<g fill="{t["border"]}">{bars}</g>'
+                + (f'<circle cx="10.5" cy="0" r="3.4" fill="{t["muted"]}"/>' if marked else ""))
+
+    def brackets(half: float, arm: float) -> str:
+        return "".join(f"M{f(sx * half)} {f(sy * (half - arm))}V{f(sy * half)}H{f(sx * (half - arm))}"
+                       for sx in (-1, 1) for sy in (-1, 1))
+
+    d.defs.append(f'<g id="cell">{motif(False)}</g><g id="cellTrue">{motif(True)}</g>'
+                  f'<clipPath id="sem"><rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" rx="7"/></clipPath>')
+    start, hop, off = .5, .55, 5.3
+    lock = start + hop * (len(tries) - 1) + .3
+    steps = [f"0%{{opacity:0;transform:translate({tries[0][0] * cell}px,{tries[0][1] * cell}px)}}"]
+    for i, (cx, cy) in enumerate(tries):
+        at = f"transform:translate({cx * cell}px,{cy * cell}px)"
+        arrive = start + i * hop
+        steps.append(f"{pct(arrive, T)}{{opacity:1;{at}}}{pct(arrive + .3, T)}{{opacity:1;{at};"
+                     f"animation-timing-function:{EASE_IN_OUT}}}")
+    end = f"transform:translate({true[0] * cell}px,{true[1] * cell}px)"
+    steps.append(f"{pct(lock + .15, T)},100%{{opacity:0;{end}}}")
+    d.css.append(f".try{{opacity:0;animation:try {T:g}s infinite both}}@keyframes try{{{''.join(steps)}}}"
+                 + onoff("found", T, lock, off, .25) + f".found{{animation:found {T:g}s infinite both}}"
+                 f".snap{{animation:snap {T:g}s infinite both}}"
+                 f"@keyframes snap{{0%,{pct(lock, T)}{{transform:scale(1.35);animation-timing-function:{EASE_OUT}}}"
+                 f"{pct(lock + .6, T)},100%{{transform:scale(1)}}}}")
+
+    out = [rrect(22, 28, 84, 84, 7, fill=t["canvas"], stroke=t["border"]),
+           '<g transform="translate(64 70) scale(1.9)"><use href="#cellTrue"/></g>',
+           d.text("reference", 64, 131, 11, 500, "mono", anchor="middle", fill=t["faint"]),
+           f'<path d="M116 70H154" stroke="{t["border"]}" stroke-dasharray="3 4"/>',
+           rrect(fx, fy, fw, fh, 7, fill=t["canvas"], stroke="none")]
+    cells = "".join(f'<use href="#cell{"True" if (c, r) == true else ""}" x="{c * cell}" y="{r * cell}"/>'
+                    for r in range(-2, 3) for c in range(-5, 6))
+    tx, ty = true[0] * cell, true[1] * cell
+    out.append(f'<g clip-path="url(#sem)"><g transform="translate({f(ox)} {f(oy)}) rotate({tilt})">{cells}'
+               f'<g class="try"><path d="{brackets(20, 40)}" fill="none" stroke="{t["muted"]}" stroke-width="1.5" '
+               f'stroke-dasharray="4 3"/></g>'
+               f'<g class="found"><g transform="translate({tx} {ty})">'
+               f'<rect x="-20" y="-20" width="40" height="40" fill="{t["accent"]}" fill-opacity=".14"/>'
+               f'<circle cx="10.5" cy="0" r="3.4" fill="{t["accent"]}"/>'
+               f'<g class="snap"><path d="{brackets(21, 10)}" fill="none" stroke="{t["accent"]}" stroke-width="2" '
+               f'stroke-linecap="round"/></g></g></g></g></g>')
+    out.append(rrect(fx, fy, fw, fh, 7, fill="none", stroke=t["border"]))
+    out.append(f'<g class="found">{rrect(22, 28, 84, 84, 7, fill="none", stroke=t["accent"], stroke_width=1.5)}'
+               f'<path d="M116 70H154" stroke="{t["accent"]}" stroke-width="2" stroke-linecap="round"/>'
+               + chip(d, "match · sub-pixel", fx + fw - 8, fy + 18, fg=t["accent"], bg=t["canvas"], line=t["border"], anchor="end")
+               + "</g>")
     return "".join(out)
 
 
@@ -387,7 +425,7 @@ def art_repos(d: Doc, t: dict) -> str:
     return f'<g mask="url(#edgeMask)"><g class="scroll">{"".join(items)}</g></g>'
 
 
-ART = {"graph": art_graph, "road": art_road, "mesh": art_mesh, "repos": art_repos}
+ART = {"wafer": art_wafer, "road": art_road, "mesh": art_mesh, "repos": art_repos}
 
 
 def card(theme: str, p: dict) -> Doc:
@@ -443,6 +481,40 @@ def recognition(theme: str) -> Doc:
     return d
 
 
+def results(theme: str) -> Doc:
+    """Every placing as a table, in the same style as the stack image."""
+    t = THEMES[theme]
+    W, HEAD, ROW, size, PAD = 1200, 56, 54, 19, 36
+    X_EVENT, X_HOST = 176, 660
+    H = HEAD + ROW * len(RESULTS)
+    d = Doc(W, H, "All results", "; ".join(f"{place}: {event}, {host}, {date}" for place, event, host, date in RESULTS))
+    d.css.append(f".rise{{animation:rise .9s {EASE_OUT} both}}@keyframes rise{{from{{opacity:0;transform:translateY(8px)}}}}")
+    d.defs.append(f'<clipPath id="frame"><rect width="{W}" height="{H}" rx="16"/></clipPath>')
+    b = d.body
+    b.append(frame(t, W, H))
+    b.append(f'<rect x="1" y="1" width="{W - 2}" height="{HEAD - 1}" fill="{t["subtle"]}" clip-path="url(#frame)"/>')
+    for label, x, anchor in (("RESULT", PAD, "start"), ("EVENT", X_EVENT, "start"), ("ORGANIZER", X_HOST, "start"),
+                             ("DATE", W - PAD, "end")):
+        b.append(d.text(label, x, HEAD / 2 + CAP * 7, 14, 500, "mono", anchor=anchor, tracking=.06, fill=t["muted"]))
+    for r, (place, event, host, date) in enumerate(RESULTS):
+        top = HEAD + r * ROW
+        cy = top + ROW / 2
+        base = cy + CAP * size / 2
+        first = place == "1st"
+        w = measure(place, 15, 500, "mono") + 22
+        b.append(f'<path d="M{0 if not r else PAD} {f(top + .5)}H{W if not r else W - PAD}" '
+                 f'stroke="{t["hair"] if r else t["border"]}"/>')
+        b.append(f'<g class="rise" style="animation-delay:{.04 * r:g}s">'
+                 + rrect(PAD, cy - 15, w, 30, 7, fill=t["accent"] if first else t["subtle"],
+                         stroke=t["accent"] if first else t["border"])
+                 + d.text(place, PAD + 11, cy + CAP * 7.5, 15, 500, "mono",
+                          fill=t["canvas"] if first else t["fg"] if place != "Finalist" else t["muted"])
+                 + d.text(event, X_EVENT, base, size, 500, fill=t["fg"])
+                 + d.text(host, X_HOST, base, size, 400, fill=t["muted"])
+                 + d.text(date, W - PAD, base, 16, 400, "mono", anchor="end", fill=t["muted"]) + "</g>")
+    return d
+
+
 def stack(theme: str) -> Doc:
     t = THEMES[theme]
     W, X_CHIPS, ROW, size = 1200, 286, 58, 17
@@ -470,6 +542,7 @@ def main() -> None:
     for theme in THEMES:
         hero(theme).save(ASSETS / f"hero-{theme}.svg")
         recognition(theme).save(ASSETS / f"recognition-{theme}.svg")
+        results(theme).save(ASSETS / f"results-{theme}.svg")
         stack(theme).save(ASSETS / f"stack-{theme}.svg")
         for slug in LINKS:
             button(theme, slug).save(ASSETS / f"link-{slug}-{theme}.svg")

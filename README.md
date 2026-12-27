@@ -18,16 +18,17 @@
 
 ### About
 
-I'm a backend AI developer at **Ragworks.AI** and an AI & Data Science undergraduate at KPR Institute of Engineering and Technology. I build agentic systems end to end: FastAPI microservices, LlamaIndex retrieval and Model Context Protocol tooling, and I take them to the edge when the problem calls for it.
+I'm a backend AI developer at **Ragworks.AI** and a B.Tech AI & Data Science undergraduate (Honours in Cloud Computing, CGPA 9.26) at KPR Institute of Engineering and Technology. I build agentic systems end to end: FastAPI microservices, LlamaIndex retrieval and Model Context Protocol tooling, and I take them to the edge when the problem calls for it.
 
 - **Now:** building AuditPilot and production AI pipelines at Ragworks.AI
 - **Learning:** LLM fine-tuning
+- **Open source:** merged [microsoft/terminal#20861](https://github.com/microsoft/terminal/pull/20861), a setting to turn off the resize overlay; now contributing to apple/coremltools
 - **Open to:** collaborating on RAG systems, LangGraph agents and hackathons
 
 ### Featured work
 
 <p align="center">
-  <a href="https://github.com/nakultt/cortex"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nakultt/nakultt/main/assets/card-cortex-dark.svg"><img alt="Cortex: long-term memory for LLMs on a knowledge graph. 150 ms retrieval, down from 1.2 s; 25% lower LLM API spend." src="https://raw.githubusercontent.com/nakultt/nakultt/main/assets/card-cortex-light.svg" width="49%"></picture></a>
+  <a href="https://github.com/nakultt/DriftSense"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nakultt/nakultt/main/assets/card-driftsense-dark.svg"><img alt="DriftSense: finds one chip pattern in a repeating SEM image. 85 / 85 local score on 600 CAD pairs; 0.58 s median per pair, CPU only." src="https://raw.githubusercontent.com/nakultt/nakultt/main/assets/card-driftsense-light.svg" width="49%"></picture></a>
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nakultt/nakultt/main/assets/card-pacer-dark.svg"><img alt="PACER: real-time traffic-violation detection at the edge. YOLO26n at 30+ FPS on a Raspberry Pi; 85% less memory." src="https://raw.githubusercontent.com/nakultt/nakultt/main/assets/card-pacer-light.svg" width="49%"></picture>
   <a href="https://github.com/nakultt/sosmesh"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nakultt/nakultt/main/assets/card-sosmesh-dark.svg"><img alt="SOS Mesh: disaster alerts relayed phone to phone without internet. 45% less network congestion." src="https://raw.githubusercontent.com/nakultt/nakultt/main/assets/card-sosmesh-light.svg" width="49%"></picture></a>
   <a href="https://github.com/nakultt?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nakultt/nakultt/main/assets/card-more-dark.svg"><img alt="More on GitHub: browse all repositories." src="https://raw.githubusercontent.com/nakultt/nakultt/main/assets/card-more-light.svg" width="49%"></picture></a>
@@ -45,31 +46,17 @@ React, TypeScript and D3.js dashboards wired to REST APIs and the Mastra AI fram
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nakultt/nakultt/main/assets/recognition-dark.svg">
-  <img alt="6 first-place wins, 9 podium finishes, 3 finalist spots, 1 published patent, 200+ LeetCode problems solved." src="https://raw.githubusercontent.com/nakultt/nakultt/main/assets/recognition-light.svg" width="100%">
+  <img alt="6 first-place wins, 9 podium finishes, 4 finalist spots, 1 published patent, 200+ LeetCode problems solved." src="https://raw.githubusercontent.com/nakultt/nakultt/main/assets/recognition-light.svg" width="100%">
 </picture>
 
 **Patent:** *Portable edge-based traffic violation and hazard detection system using YOLO26n* (IN202641050464 A1, published Apr 2026)
 
-<details>
-<summary>All results</summary>
-<br>
+**Also:** NPTEL Discipline Star · finalist at the iQOO hackathon
 
-| Result | Event | Organizer | Date |
-| :-- | :-- | :-- | :-- |
-| **1st** | The Great Agent Hackathon | Freshworks, Bengaluru | Sep&nbsp;2026 |
-| **2nd** | SEMICON India Hackathon 2026 | SEMI and Applied Materials, Delhi | Sep&nbsp;2026 |
-| **2nd** | AVANZARE V19.0 Hackathon | Kongu Engineering College | Jul&nbsp;2026 |
-| Finalist | Snapdragon Multiverse Hackathon | Qualcomm | Jul&nbsp;2026 |
-| Finalist | Caterpillar Tech Challenge 2026 | Caterpillar | Jun&nbsp;2026 |
-| Finalist | Odoo × KAHE Coimbatore Hackathon '26 | KAHE | Jun&nbsp;2026 |
-| **1st** | Innovsense Hackathon | KPR IET | Apr&nbsp;2026 |
-| **1st** | Quantum Shield Hackathon | Sri Shakthi Institute (SIET) | Mar&nbsp;2026 |
-| **1st** | Paper Presentation | KPR IET | Mar&nbsp;2026 |
-| **1st** | HACK2TECHSUSTAIN 2.0 | MIT, Anna University | Dec&nbsp;2025 |
-| **1st** | GCCXSHIFT Hackathon | 6S Consulting | Dec&nbsp;2025 |
-| **3rd** | Code Redemption Hackathon | Jai Shriram Engineering College | Aug&nbsp;2025 |
-
-</details>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nakultt/nakultt/main/assets/results-dark.svg">
+  <img alt="All results. Finalist: Atomic Hacks, IIT Bombay × Rosatom, 2026; 1st: The Great Agent Hackathon, Freshworks, Bengaluru, Sep 2026; 2nd: SEMICON India Hackathon 2026, SEMI and Applied Materials, Delhi, Sep 2026; 2nd: AVANZARE V19.0 Hackathon, Kongu Engineering College, Jul 2026; Finalist: Snapdragon Multiverse Hackathon, Qualcomm, Jul 2026; Finalist: Caterpillar Tech Challenge 2026, Caterpillar, Jun 2026; Finalist: Odoo × KAHE Coimbatore Hackathon '26, KAHE, Jun 2026; 1st: Innovsense Hackathon, KPR IET, Apr 2026; 1st: Quantum Shield Hackathon, Sri Shakthi Institute (SIET), Mar 2026; 1st: Paper Presentation, KPR IET, Mar 2026; 1st: HACK2TECHSUSTAIN 2.0, MIT, Anna University, Dec 2025; 1st: GCCXSHIFT Hackathon, 6S Consulting, Dec 2025; 3rd: Code Redemption Hackathon, Jai Shriram Engineering College, Aug 2025." src="https://raw.githubusercontent.com/nakultt/nakultt/main/assets/results-light.svg" width="100%">
+</picture>
 
 ### Stack
 
